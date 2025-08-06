@@ -1,36 +1,70 @@
 # Kafka Demo
 
-## TODO
+## About
 
-- [ ] send json message to a topic without defining schema
-- [ ] subscribe json messages
-- [ ] write REST Proxy guide
-- [ ] write schema registry guide
-
-## Link
-
-- send message v2
-- create consumer
+This project demonstrates how to:
+- Run a Kafka cluster for local development with Docker Compose
+- Use Kafka REST Proxy to send and receive messages in Arvo and JSON format
+- Enable schema validation with Schema Registry
 
 
-## Snippets
+## Prerequisites
 
-Schema API snippets:
-```sh
-# List all subjects
-curl http://localhost:8081/subjects
+- Docker
+- Docker Compose
+- Python 3.12
+- Visual Studio Code IDE
 
-# Register a schema (subject)
-curl -X POST -H "Content-Type: application/vnd.schemaregistry.v1+json" \
-  --data '{"schema": "{\"type\":\"record\",\"name\":\"User\",\"fields\":[{\"name\":\"id\",\"type\":\"int\"},{\"name\":\"name\",\"type\":\"string\"}]}"}' \
-  http://localhost:8081/subjects/test-topic-value/versions
 
-# Get schema by ID
-curl http://localhost:8081/schemas/ids/1
+## Setup
 
-# Check compatibility
-curl -X POST -H "Content-Type: application/vnd.schemaregistry.v1+json" \
-  --data '{"schema": "{\"type\":\"record\",\"name\":\"User\",\"fields\":[{\"name\":\"id\",\"type\":\"int\"},{\"name\":\"name\",\"type\":\"string\"}]}"}' \
-  http://localhost:8081/compatibility/subjects/user-topic-value/versions/latest
+Install recommended extensions for the workspace:
+- Jupytext for Notebooks: Open and execute Python scripts as Jupyter Notebooks
+- Better Outline: Easy to navigate to code blocks in the side bar
+
+Set up Python virtual environment:
+```bash
+python -m venv .venv
+source .venv/bin/activate
 ```
 
+
+## Running scripts
+
+Start kafka cluster:
+```bash
+docker compose up -d
+```
+
+Open each script in VS Code and select the cell to run it.
+
+
+## Clean up
+
+Stop kafka cluster:
+```bash
+docker compose down
+```
+
+
+## Project Structure
+
+```
+.
+├── docker-compose.yml
+├── scripts
+│   ├── avro.py
+│   ├── cleanup.py
+│   ├── json.py
+│   ├── rest-proxy.py
+│   └── schema-registry.py
+└── README.md
+```
+
+- `docker-compose.yml`: Docker Compose configuration to run Kafka cluster for local development with Kafka REST Proxy and Schema Registry
+- `scripts`: contains Python scripts to demonstrate common workflows with Kafka
+  - `avro.py`: send and receive messages in Avro format
+  - `json.py`: to send and receive messages in JSON format
+  - `cleanup.py`: clean up Kafka resources, e.g., consumer, topic
+  - `rest-proxy.py`: snippets for Kafka REST Proxy
+  - `schema-registry.py`: snippets for Schema Registry
