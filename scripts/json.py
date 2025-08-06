@@ -12,11 +12,10 @@ curl -s -X POST 'http://localhost:8082/v3/clusters/5L6g3nShT-eMCtK--X86sw/topics
 # https://docs.confluent.io/platform/current/kafka-rest/api.html#post--clusters-cluster_id-topics
 
 
-# %% send message (json)
+# %% send message
 %%bash
 curl -s -X POST 'http://localhost:8082/topics/test-topic' \
 -H 'Content-Type: application/vnd.kafka.json.v2+json' \
--H 'Accept: application/vnd.kafka.v2+json, application/vnd.kafka+json, application/json' \
 -d '{
     "records": [
         {
@@ -31,7 +30,7 @@ curl -s -X POST 'http://localhost:8082/topics/test-topic' \
 # https://docs.confluent.io/platform/current/kafka-rest/api.html#post--topics-(string-topic_name)
 
 
-# %% create consumer (json)
+# %% create consumer instance
 %%bash
 curl -s -X POST 'http://localhost:8082/consumers/test-consumer-group' \
 -H 'Content-Type: application/vnd.kafka.json.v2+json' \
@@ -43,23 +42,23 @@ curl -s -X POST 'http://localhost:8082/consumers/test-consumer-group' \
 # https://docs.confluent.io/platform/current/kafka-rest/api.html#post--consumers-(string-group_name)
 
 
-# %% fetch data for the topics
+# %% subscribe
+%%bash
+curl -s -X POST 'http://localhost:8082/consumers/test-consumer-group/instances/consumer-1/subscription' \
+-H 'Content-Type: application/vnd.kafka.json.v2+json' \
+-d '{
+    "topics": [
+        "test-topic"
+    ]
+}' | jq
+# https://docs.confluent.io/platform/current/kafka-rest/api.html#post--consumers-(string-group_name)-instances-(string-instance)-subscription
+
+
+# %% get topics messages
 %%bash
 curl -s 'http://localhost:8082/consumers/test-consumer-group/instances/consumer-1/records' \
 -H 'Accept:  application/vnd.kafka.json.v2+json' | jq
 # https://docs.confluent.io/platform/current/kafka-rest/api.html#get--consumers-(string-group_name)-instances-(string-instance)-records
 
-
-# %% delete consumer
-%%bash
-curl -s -X DELETE 'http://localhost:8082/consumers/test-consumer-group/instances/consumer-1' \
--H 'Content-Type: application/vnd.kafka.v2+json' | jq
-# https://docs.confluent.io/platform/current/kafka-rest/api.html#get--consumers-(string-group_name)-instances-(string-instance)-records
-
-
-# %% delete topic
-%%bash
-curl -s -X DELETE 'http://localhost:8082/v3/clusters/5L6g3nShT-eMCtK--X86sw/topics/test-topic' | jq
-# https://docs.confluent.io/platform/current/kafka-rest/api.html#delete--clusters-cluster_id-topics-topic_name
 
 # %%

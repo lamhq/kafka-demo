@@ -32,7 +32,7 @@ curl -s -X POST 'http://localhost:8081/subjects/test-topic-value/versions' \
 # 
 
 
-# %% send message (avro)
+# %% send message
 %%bash
 curl -s -X POST 'http://localhost:8082/topics/test-topic' \
 -H 'Content-Type: application/vnd.kafka.avro.v2+json' \
@@ -52,7 +52,7 @@ curl -s -X POST 'http://localhost:8082/topics/test-topic' \
 # https://docs.confluent.io/platform/current/kafka-rest/api.html#post--topics-(string-topic_name)
 
 
-# %% create consumer instance (avro)
+# %% create consumer instance
 %%bash
 curl -s -X POST 'http://localhost:8082/consumers/test-consumer-group' \
 -H 'Content-Type: application/vnd.kafka.avro.v2+json' \
@@ -81,18 +81,5 @@ curl -s -X POST 'http://localhost:8082/consumers/test-consumer-group/instances/c
 curl -s 'http://localhost:8082/consumers/test-consumer-group/instances/consumer-1/records' \
 -H 'Accept: application/vnd.kafka.avro.v2+json' | jq
 # https://docs.confluent.io/platform/current/kafka-rest/api.html#get--consumers-(string-group_name)-instances-(string-instance)-records
-
-
-# %% delete consumer
-%%bash
-curl -s -X DELETE 'http://localhost:8082/consumers/test-consumer-group/instances/consumer-1' \
--H 'Content-Type: application/vnd.kafka.v2+json' | jq
-# https://docs.confluent.io/platform/current/kafka-rest/api.html#get--consumers-(string-group_name)-instances-(string-instance)-records
-
-
-# %% delete topic
-%%bash
-curl -s -X DELETE 'http://localhost:8082/v3/clusters/5L6g3nShT-eMCtK--X86sw/topics/test-topic' | jq
-# https://docs.confluent.io/platform/current/kafka-rest/api.html#delete--clusters-cluster_id-topics-topic_name
 
 # %%
