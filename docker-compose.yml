@@ -34,6 +34,19 @@ services:
       retries: 10
       start_period: 15s
 
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.4.10
+    depends_on:
+      - broker-1
+    environment:
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: broker-1:9092
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+    ports:
+      - "8081:8081"
+    networks:
+      - app-net
+
   rest-proxy:
     image: confluentinc/cp-kafka-rest:7.4.10
     hostname: rest-proxy
@@ -46,21 +59,8 @@ services:
       - app-net
     environment:
       KAFKA_REST_BOOTSTRAP_SERVERS: 'broker-1:9092'
-      KAFKA_REST_LISTENERS: "http://0.0.0.0:8082"
       KAFKA_REST_SCHEMA_REGISTRY_URL: http://schema-registry:8081
-
-  schema-registry:
-    image: confluentinc/cp-schema-registry:7.4.10
-    depends_on:
-      - broker-1
-    environment:
-      SCHEMA_REGISTRY_HOST_NAME: schema-registry
-      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
-      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: broker-1:9092
-    ports:
-      - "8081:8081"
-    networks:
-      - app-net
+      KAFKA_REST_LISTENERS: "http://0.0.0.0:8082"
 
 networks:
   app-net:
